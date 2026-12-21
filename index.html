@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LAP Journal, Vol. I No. 2 — The SkyDive Dossier. An owner-released case record and an independent device-assurance editorial.">
+<title>The SkyDive Dossier | LAP Journal Vol. I No. 2</title>
+<style>
+:root{--paper:#f5eddb;--ink:#231e19;--muted:#665b4b;--red:#8a2728;--rule:#a99a83;--light:#e6dac2}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:#ddd2bc;color:var(--ink);font:18px/1.54 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sheet{max-width:1240px;margin:25px auto;background:var(--paper);padding:34px 55px 26px;box-shadow:0 0 40px #30291b26;overflow:hidden}
+.topline,.issue-line,.eyebrow,.label,.table-label,.metadata,.caption-tag,.fine,.source-no,.action-label{font-family:Arial,Helvetica,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:10.5px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--ink);padding:8px 0 7px}
+.topline span:last-child{color:var(--red)}
+.masthead{text-align:center;border-top:4px double var(--ink);padding:8px 0 13px}
+.journal-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(56px,9vw,137px);font-weight:bold;letter-spacing:-.088em;line-height:.94;margin:0 .085em 0 0;font-variant:small-caps}
+.mast-sub{font-size:clamp(15px,2.3vw,22px);font-style:italic;letter-spacing:.08em;margin:8px 0 0}
+.issue-line{display:flex;justify-content:space-between;align-items:center;padding:9px 0 8px;border-top:1px solid var(--ink);border-bottom:4px double var(--ink);gap:12px;font-size:11px}
+.case-label{font-size:11px;color:var(--red);margin:24px 0 0;text-align:center;letter-spacing:.22em}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1{text-align:center;font-size:clamp(49px,6.8vw,94px);font-weight:700;line-height:.97;letter-spacing:-.069em;margin:11px 0 12px;text-wrap:balance}
+.dek{font-style:italic;text-align:center;font-size:clamp(18px,2.2vw,25px);line-height:1.32;max-width:910px;margin:0 auto 14px;text-wrap:balance}
+.byline{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:10px 0 18px}
+.byline strong{color:var(--ink)}
+.hero-layout{display:grid;grid-template-columns:1.32fr 1fr;gap:26px;border-top:1px solid var(--ink);border-bottom:4px double var(--ink);padding:19px 0 23px;align-items:start}
+figure{min-width:0}
+.art{display:block;width:100%;height:auto;background:var(--light);mix-blend-mode:multiply}
+.hero-art{aspect-ratio:3/2;object-fit:cover;object-position:center}
+figcaption{font-size:14px;font-style:italic;line-height:1.36;display:flex;gap:9px;align-items:baseline;padding:8px 0 0;color:var(--muted)}
+.caption-tag{font-size:9px;white-space:nowrap;color:var(--red);font-style:normal;letter-spacing:.12em}
+.lead{border-left:1px solid var(--rule);padding-left:25px}
+.lead p+p,.bodycopy p+p{margin-top:10px}
+.lead p{font-size:16.5px;line-height:1.51}
+.drop:first-letter{float:left;font-size:66px;line-height:.79;font-weight:700;color:var(--ink);margin:6px 8px 0 0}
+.section{padding:24px 0;border-bottom:1px solid var(--ink)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px}
+h2{font-size:clamp(29px,3.2vw,42px);font-weight:700;line-height:1.05;letter-spacing:-.045em}
+.section-head .label{color:var(--red);white-space:nowrap}
+.evidence-wrap{display:grid;grid-template-columns:2.22fr .88fr;gap:25px;align-items:start}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+th,td{vertical-align:top;overflow-wrap:anywhere}
+th{font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.25;text-transform:uppercase;letter-spacing:.09em;padding:8px 10px;border-bottom:2px solid var(--ink);color:var(--muted)}
+td{padding:10px 10px;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.39}
+td:first-child{font-weight:bold}
+td small{display:block;font-size:12px;color:var(--muted);font-weight:normal;line-height:1.35;margin-top:3px}
+.evidence-table th:first-child{width:36%}
+.evidence-aside{border-left:1px solid var(--rule);padding:0 0 0 23px}
+.evidence-aside .big{font-size:clamp(37px,4vw,62px);line-height:.94;letter-spacing:-.055em;color:var(--red);font-weight:700;margin:10px 0 11px}
+.evidence-aside p{font-size:15px;line-height:1.44;color:var(--muted)}
+.note{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:11px}
+.center-spread{border-top:4px double var(--ink);border-bottom:4px double var(--ink);margin-top:19px;padding:22px 0 24px}
+.center-title{text-align:center;margin-bottom:6px;font-size:clamp(35px,4.5vw,60px);line-height:1;letter-spacing:-.05em}
+.center-sub{text-align:center;font-style:italic;font-size:18px;margin:0 auto 16px}
+.seals{max-width:860px;margin:0 auto}
+.seals .art{object-fit:contain}
+.seals figcaption{justify-content:center;text-align:center}
+.compare{margin:18px 0 0;border-top:2px solid var(--ink);table-layout:fixed}
+.compare th{font-size:12px;color:var(--ink);padding:11px 16px}
+.compare th:last-child{color:var(--red);border-left:1px solid var(--rule)}
+.compare td{font-size:16px;padding:10px 16px}
+.compare td:first-child{font-weight:normal;border-right:1px solid var(--rule)}
+.compare td:last-child{color:#562224}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:27px}
+.column+.column{border-left:1px solid var(--rule);padding-left:26px}
+.column h2{margin-bottom:12px}
+.column .eyebrow{color:var(--red);margin-bottom:7px}
+.bodycopy p{font-size:17px;line-height:1.51}
+.definition{font-size:22px!important;font-weight:bold;line-height:1.22!important;letter-spacing:-.025em;margin:8px 0 12px}
+.definition span{display:block;color:var(--red);font-size:40px;line-height:1.06;letter-spacing:-.055em}
+.axioms{list-style:none;margin:17px 0 0;padding:11px 14px;background:#eee2ca;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.axioms li{font-size:15.5px;line-height:1.45;padding:4px 0;overflow-wrap:anywhere}
+.axioms li+li{border-top:1px solid #cbbca3}
+.axioms li:last-child{color:var(--red);font-size:24px;font-weight:bold;letter-spacing:-.04em}
+.context-ref{font-weight:700;color:var(--red);font-size:.72em;white-space:nowrap;vertical-align:super;text-decoration:none}
+.context-ref:hover{text-decoration:underline}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:16px}
+.action{padding:13px 15px 15px}
+.action:first-child{padding-left:0}
+.action:last-child{padding-right:0}
+.action+.action{border-left:1px solid var(--rule)}
+.action strong{display:block;color:var(--red);font-size:clamp(22px,3vw,35px);font-weight:700;line-height:1;letter-spacing:-.055em;margin-bottom:8px}
+.action p{font-size:15px;line-height:1.41}
+.closing{display:grid;grid-template-columns:1.14fr 1fr;gap:27px;align-items:center;border-bottom:4px double var(--ink);padding:25px 0}
+.editorial-text{border-left:1px solid var(--rule);padding-left:25px}
+.editorial-text .eyebrow{color:var(--red);margin-bottom:8px}
+.editorial-text h2{margin-bottom:11px}
+.editorial-text p{font-size:18px;line-height:1.47}
+.editorial-text p+p{margin-top:11px}
+.editorial-text .last{font-weight:700;font-size:22px;line-height:1.3;color:var(--red);margin-top:14px}
+.sources{border-bottom:1px solid var(--rule);padding:19px 0 18px}
+.sources h2{font-size:26px;margin-bottom:5px}
+.sources .intro{font-size:13px;color:var(--muted);margin-bottom:11px}
+.source-list{margin:0;padding:0 0 0 21px;columns:2;column-gap:30px;font-size:13px;line-height:1.4}
+.source-list li{break-inside:avoid;margin:0 0 7px;padding:0 0 0 3px}
+.source-list li::marker{color:var(--red);font-weight:bold}
+.source-list a{font-weight:bold}
+.footer{padding:17px 0 0;font-size:12px;line-height:1.5;text-align:center}
+.footer .ratified{color:var(--red);font-weight:bold;font-size:14px;margin:4px auto}
+.footer .scope{color:var(--muted);max-width:900px;margin:6px auto}
+.footer .copyright{border-top:1px solid var(--rule);margin-top:14px;padding-top:11px;letter-spacing:.05em}
+@media(max-width:900px){.sheet{margin:0 auto;padding:26px 30px}.hero-layout{grid-template-columns:1.1fr 1fr;gap:18px}.lead{padding-left:18px}.lead p{font-size:16px}.evidence-wrap{grid-template-columns:1fr}.evidence-aside{display:grid;grid-template-columns:1fr 2fr;align-items:center;column-gap:15px;border-left:0;border-top:1px solid var(--rule);padding:12px 0 0}.evidence-aside .eyebrow{grid-column:1/-1}.evidence-aside .big{margin:4px 0}.column+.column{padding-left:18px}.columns,.closing{gap:18px}.editorial-text{padding-left:18px}}
+@media(max-width:640px){body{font-size:16px}.sheet{padding:12px 17px 18px}.topline{font-size:9px;letter-spacing:.08em}.journal-name{font-size:clamp(48px,13.3vw,90px);letter-spacing:-.078em}.mast-sub{font-size:15px;letter-spacing:.02em}.issue-line{font-size:9px;letter-spacing:.055em;gap:6px;flex-wrap:wrap}.issue-line span:nth-child(2){order:3;width:100%;text-align:center}.case-label{margin-top:19px;font-size:10px}.byline{padding:6px 0 13px;font-size:10px}h1{font-size:clamp(44px,11vw,65px);line-height:.98;letter-spacing:-.065em}.dek{font-size:18px;line-height:1.35}.hero-layout,.columns,.closing{grid-template-columns:1fr;gap:17px}.hero-layout{padding-top:13px}.lead,.column+.column,.editorial-text{border-left:0;padding-left:0}.column+.column,.editorial-text{border-top:1px solid var(--rule);padding-top:16px}.lead p,.bodycopy p{font-size:17px}.section{padding:19px 0}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.section-head .label{white-space:normal}.evidence-wrap{gap:12px}.evidence-table th,.evidence-table td{padding:8px 6px}.evidence-table td{font-size:14px}.evidence-table td small{font-size:11px}.evidence-table th:first-child{width:39%}.evidence-aside{display:block;padding:10px 0 0}.evidence-aside .big{font-size:37px;margin:6px 0}.compare th,.compare td{padding:8px 8px}.compare th{font-size:10px;letter-spacing:.04em}.compare td{font-size:14px}.center-spread{margin-top:15px;padding:18px 0}.center-sub{font-size:16px}.seals figcaption{justify-content:flex-start;text-align:left}.actions{grid-template-columns:1fr 1fr}.action{padding:12px 11px}.action:nth-child(odd){padding-left:0;border-left:0}.action:nth-child(even){padding-right:0}.action:nth-child(n+3){border-top:1px solid var(--rule)}.action strong{font-size:28px}.source-list{columns:1}.footer .ratified{font-size:13px}.editorial-text p{font-size:17px}.editorial-text .last{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A3 portrait;margin:12mm}body{background:#fff;font-size:12pt}.sheet{max-width:none;margin:0;padding:0;box-shadow:none;background:var(--paper);overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero-layout,.columns,.closing,.evidence-wrap,.actions{break-inside:avoid}.center-spread{break-inside:avoid}figure,table,tr,.footer,h2,h3{break-inside:avoid}a{text-decoration:none}.source-list{columns:2}.section{padding:14px 0}.journal-name{font-size:88pt}h1{font-size:58pt}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header>
+<div class="topline"><span>MK LAP &nbsp;·&nbsp; MK MEDIA</span><span>Public evidence only</span></div>
+<div class="masthead"><div class="journal-name">LAP JOURNAL</div><div class="mast-sub">Independent Device Assurance</div></div>
+<div class="issue-line"><span>Vol. I — No. 2</span><span>Dubai, United Arab Emirates</span><time datetime="2026-12-21">21 December 2026</time></div>
+</header>
+<article>
+<header>
+<div class="case-label eyebrow">The SkyDive Dossier</div>
+<h1>Signed. Delivered.<br>Never Authorized.</h1>
+<p class="dek">A valid signature accompanied a local runtime onto a private workstation; the missing evidence was the owner's permission.</p>
+<p class="byline">By <strong>Musab Badewi Mustafa Khiri</strong> &nbsp;·&nbsp; Independent device assurance</p>
+</header>
+<section class="hero-layout" aria-label="The discovery">
+<figure>
+<img class="art hero-art" src="skydive-01-delivery.png" alt="Editorial engraving of a sealed software parcel descending through a trust-marked channel toward a laptop beside an empty chair at night.">
+<figcaption><span class="caption-tag">Illustration</span> Delivered while no one was asked.</figcaption>
+</figure>
+<div class="lead">
+<p class="drop">Between 15 and 18 December 2026, a runtime named Skydive appeared on a private Windows workstation in Dubai. The owner had not requested it, approved it or installed it himself.</p>
+<p>The owner's forensic record, completed on 21 December, identifies the runtime within the Microsoft Store-distributed OpenAI Codex application package, version 26.1215.5372.0. The exact deployment trigger remains unresolved.</p>
+<p>The executable carried a valid Authenticode signature identifying OpenAI OpCo, LLC. The owner record reported a valid certificate chain and no evidence of tampering, malware or intrusion. It also documented execution, first-run onboarding state and network activity. The destinations remain undisclosed.</p>
+<p>The question is neither whether the binary was genuine nor whether the package was trusted. It is whether the person who owns the machine authorized this component to operate. He did not.</p>
+</div>
+</section>
+<section class="section" aria-labelledby="evidence-heading">
+<div class="section-head"><h2 id="evidence-heading">The evidence, item by item</h2><span class="label">21 December · Owner record</span></div>
+<div class="evidence-wrap">
+<div>
+<table class="evidence-table">
+<thead><tr><th scope="col">Artifact</th><th scope="col">What the record establishes</th></tr></thead>
+<tbody>
+<tr><td>Windows Prefetch<small>SKYDIVE.EXE-A6FFCD31.pf</small></td><td>The runtime executed. Its presence was not merely that of an unused file.</td></tr>
+<tr><td>Onboarding state<small>565 bytes</small></td><td>First-run setup completed according to the owner record. The owner reports that no consent dialog was presented.</td></tr>
+<tr><td>URL-cache residue</td><td>Network activity was recorded. Destinations and transmitted content remain undisclosed.</td></tr>
+<tr><td>Signature record</td><td>Authenticode valid; signer recorded as OpenAI OpCo, LLC. Authenticity is not authorization.</td></tr>
+<tr><td>Startup, tasks, services<small>Negative sweep finding</small></td><td>None associated with SkyDive was detected at scan time. A clean sweep of these locations does not establish that a runtime never executed.</td></tr>
+</tbody>
+</table>
+<p class="note">Case findings are attributed to the owner's sealed record. The public sources below establish platform mechanisms and precedent; they do not independently authenticate this private case. Independent case-evidence verification remains pending.</p>
+</div>
+<aside class="evidence-aside" aria-label="Principal finding">
+<div class="eyebrow">The missing record</div>
+<div class="big">Consent.</div>
+<p>Package integrity can hold. A signature can be valid. A process can run. None of those facts is a record of specific human approval.</p>
+</aside>
+</div>
+</section>
+<section class="center-spread" aria-labelledby="seals-heading">
+<h2 class="center-title" id="seals-heading">Two different questions.</h2>
+<p class="center-sub">One answers cryptographic trust. The other answers human authority.</p>
+<figure class="seals">
+<img class="art" src="skydive-02-two-seals.png" alt="Two engraved seal devices: an intact red authenticity seal on the left and a cracked, empty authorization holder on the right.">
+<figcaption><span class="caption-tag">Illustration</span> Authentic: signature valid. Authorized: never granted.</figcaption>
+</figure>
+<table class="compare">
+<thead><tr><th scope="col">Questions a signature answers</th><th scope="col">Questions it has never answered</th></tr></thead>
+<tbody><tr><td>Who signed the protected software?</td><td>Who gave it permission to operate?</td></tr><tr><td>Did signed content pass integrity verification?</td><td>Did the owner approve the new component?</td></tr><tr><td>Is the signing chain trusted under the policy?</td><td>Which files, resources and network actions are authorized?</td></tr></tbody>
+</table>
+</section>
+<section class="section columns" aria-label="The research classification and platform delivery surface">
+<div class="column bodycopy">
+<p class="eyebrow">Research classification · 21 December 2026</p>
+<h2>The new class</h2>
+<p class="definition"><span>VPLR</span>Vendor-Pushed Local Runtime</p>
+<p>A cryptographically authentic software component delivered and activated through a trusted platform or vendor distribution mechanism, without specific authorization from the device owner.</p>
+<p>Originating classification and first case documentation: Musab Badewi Mustafa Khiri, 21 December 2026. VPLR is the owner's proposed research classification, not an assigned CVE or a claim of malicious intent.</p>
+<ul class="axioms" aria-label="Authorization axioms">
+<li>Authenticity ≠ Authorization</li>
+<li>Package trust ≠ Runtime trust</li>
+<li>Installation ≠ Execution permission</li>
+<li>Execution ≠ File-access permission</li>
+<li>Vendor trust ≠ Verified conduct</li>
+<li>UNKNOWN ≠ PASS</li>
+</ul>
+</div>
+<div class="column bodycopy">
+<p class="eyebrow">The architectural question</p>
+<h2>The platform is the delivery surface</h2>
+<p>Microsoft Store supports automatic application updates.<a class="context-ref" href="#s1" aria-label="Source 1">[1]</a> A package update can bring new executable components under the existing application identity. Windows also provides package-defined activation and background update mechanisms that are not equivalent to a classic startup-folder or Task Scheduler entry.<a class="context-ref" href="#s2" aria-label="Source 2">[2]</a><a class="context-ref" href="#s3" aria-label="Source 3">[3]</a></p>
+<p>The exposure extends beyond Windows. On Android, application updates normally preserve application identity and may retain previously granted permissions. System-provisioned applications can operate under additional privileges.<a class="context-ref" href="#s4" aria-label="Source 4">[4]</a> In February 2026, Kaspersky documented Keenadu embedded in Android firmware. In October, Bitdefender described Midnight Mimosa, a platform-signed preinstalled system component capable of silent application installation.<a class="context-ref" href="#s8" aria-label="Source 8">[8]</a><a class="context-ref" href="#s9" aria-label="Source 9">[9]</a></p>
+<p>Those are documented hostile-software cases, not findings of malware in SkyDive. The common architectural concern is a trusted delivery path whose successful integrity checks do not prove the owner's consent.</p>
+<p>Installer spoofing and compromised vendor updates have also prompted documented Microsoft, CISA and Samsung security responses.<a class="context-ref" href="#s5" aria-label="Source 5">[5]</a><a class="context-ref" href="#s6" aria-label="Source 6">[6]</a><a class="context-ref" href="#s7" aria-label="Source 7">[7]</a> Google Play Instant, by contrast, was retired beginning in December 2025; it is not a current Play delivery vector.<a class="context-ref" href="#s10" aria-label="Source 10">[10]</a></p>
+</div>
+</section>
+<section class="section" aria-labelledby="response-heading">
+<div class="section-head"><h2 id="response-heading">What was done about it</h2><span class="label">Owner response · 21 December 2026</span></div>
+<div class="actions">
+<div class="action"><strong>FOUND.</strong><p>The component was identified within the installed package.</p></div>
+<div class="action"><strong>PROVED.</strong><p>The execution, state and signature evidence was vaulted with a SHA-256 manifest.</p></div>
+<div class="action"><strong>CAGED.</strong><p>Outbound firewall blocks were enforced on the identified runtime scope.</p></div>
+<div class="action"><strong>SEALED.</strong><p>The owner reports the full evidence chain GPG-sealed on 21 December 2026.</p></div>
+</div>
+<p class="note">Containment is the recorded control state, not proof of permanent future network isolation. Operational details remain sealed.</p>
+</section>
+<section class="closing" aria-labelledby="editorial-heading">
+<figure>
+<img class="art" src="skydive-03-boundary.png" alt="An engraved lone owner holding an evidence ledger and drawing a red boundary line between a private laptop and a wall of anonymous platform symbols.">
+<figcaption><span class="caption-tag">Illustration</span> Someone has to stand at the boundary.</figcaption>
+</figure>
+<div class="editorial-text">
+<p class="eyebrow">Editorial</p>
+<h2 id="editorial-heading">The machine belongs to someone.</h2>
+<p>Every user who delegates software updates to a trusted channel faces the same category of exposure, subject to the controls in place. That does not make every update harmful. It makes independent authorization necessary.</p>
+<p>Security updates must remain possible. New operational capabilities must not be presumed authorized merely because an older application was accepted.</p>
+<p class="last">Disclose the component. Enforce the consent boundary. Let the owner decide.</p>
+</div>
+</section>
+</article>
+<section class="sources" aria-labelledby="sources-heading">
+<h2 id="sources-heading">Public sources</h2>
+<p class="intro">Platform documentation and published security research. References support the general mechanisms and precedents; they are not independent verification of the owner's case.</p>
+<ol class="source-list">
+<li id="s1"><a href="https://support.microsoft.com/en-us/accounts-billing/get-updates-for-apps-and-games-in-microsoft-store">Microsoft Support — Store application updates.</a> Automatic updating and available controls.</li>
+<li id="s2"><a href="https://learn.microsoft.com/windows/msix/overview/">Microsoft Learn — MSIX architecture.</a> <a href="https://learn.microsoft.com/windows/msix/package/signing-package-overview">Package signing and integrity.</a></li>
+<li id="s3"><a href="https://learn.microsoft.com/windows/msix/app-installer/update-settings">Microsoft Learn — App Installer update settings.</a> <a href="https://learn.microsoft.com/uwp/schemas/appxpackage/uapmanifestschema/element-desktop-startuptask">Packaged startup tasks.</a></li>
+<li id="s4"><a href="https://developer.android.com/guide/topics/permissions/overview">Android permissions.</a> <a href="https://developer.android.com/studio/publish/app-signing">Signing continuity.</a> <a href="https://source.android.com/docs/core/permissions/perms-allowlist">Privileged permission allowlisting.</a></li>
+<li id="s5"><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-43890">NVD — CVE-2021-43890.</a> <a href="https://www.microsoft.com/en-us/msrc/blog/2023/12/microsoft-addresses-app-installer-abuse/">MSRC — App Installer abuse response, 28 December 2023.</a></li>
+<li id="s6"><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-59374">NVD — CVE-2025-59374, ASUS Live Update.</a> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-59374">CISA Known Exploited Vulnerabilities entry.</a> Added 17 December 2025.</li>
+<li id="s7"><a href="https://security.samsungmobile.com/serviceWeb.smsb?year=2025">Samsung Mobile Security — CVE-2025-20974.</a> PackageInstallerCN; resolved in version 15.0.11.0.</li>
+<li id="s8"><a href="https://securelist.com/keenadu-android-backdoor/118913/">Kaspersky Securelist — Keenadu investigation.</a> 17 February 2026.</li>
+<li id="s9"><a href="https://www.bitdefender.com/en-us/blog/labs/midnight-mimosa-malware">Bitdefender Labs — Midnight Mimosa.</a> October 2026.</li>
+<li id="s10"><a href="https://developer.android.com/topic/google-play-instant/">Android Developers — Google Play Instant retirement notice.</a> December 2025.</li>
+</ol>
+</section>
+<footer class="footer">
+<div class="fine">Owner's supplied case-record ratification</div>
+<p class="ratified">RATIFIED — signed by the owner, 21 December 2026 · Musab Badewi Mustafa Khiri · MK LAP · MK MEDIA</p>
+<p class="scope">The ratification above refers to the underlying owner case record; this issue is the public edition of that record.</p>
+<p>Nothing herein required access to any private device, company, or confidential material.</p>
+<p class="copyright">© 2026 Musab Badewi Mustafa Khiri.</p>
+</footer>
+</main>
+</body>
+</html>
